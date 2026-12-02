@@ -445,7 +445,7 @@ title:  "FY Comparison"
       }
       const fySet = new Set();
       for (const r of rows.slice(1)) {
-        const campus = (r[ci] || "").trim();
+        const campus = campusName(r[ci] || "");
         const fy = (r[fi] || "").trim().toLowerCase();
         const month = parseInt((r[di] || "").split("-")[1], 10); // dates look like 2022-07-01
         if (!campus || !fy || isNaN(month)) continue;

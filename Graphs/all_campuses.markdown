@@ -155,6 +155,10 @@ title: All Campuses
     const monthlySewerCostData = {};
     const fiscalData = {};
     let selectedCampus;
+    
+    // these name conventions are based on system.campuses table so we convert them to make them nicer titles
+    // "Honolulu_CC" -> "Honolulu", "Hawaii_CC_Manono" -> "Hawaii", "UH_Manoa" -> "Manoa"
+    const campusName = raw => raw.trim().replace(/[_\s]CC.*$/i, "").replace(/^UH[_\s]+/i, "");
 
     function parseCSV(text) {
       const rows = [];
@@ -545,7 +549,7 @@ title: All Campuses
         }
 
         rows.slice(1).forEach(row => {
-          const campus = (row[campusIndex] || "").trim();
+          const campus = campusName(row[campusIndex] || "");
           const month = monthKey(row[dateIndex]);
           const rawWaterUsage = Number((row[waterUsageIndex] || "").replace(/,/g, ""));
           const rawSewerUsage = Number((row[sewerUsageIndex] || "").replace(/,/g, ""));
