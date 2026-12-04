@@ -424,6 +424,9 @@ title:  "FY Comparison"
   function addValue(values, position, value) {
     if (Number.isFinite(value)) values[position] = (values[position] || 0) + value;
   }
+  
+  // Clean up raw campus names from the CSV (e.g., "UH_Manoa" -> "Manoa")
+  const campusName = raw => raw.trim().replace(/[_\s]CC.*$/i, "").replace(/^UH[_\s]+/i, "");
 
   fetch("{{ '/Data/campus_water.csv' | relative_url }}")
     .then(r => {
